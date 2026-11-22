@@ -1,6 +1,7 @@
 import random
 
 
+
 def validity(words):
     word = set()
     with open(words) as file:
@@ -12,6 +13,8 @@ def check(word , target , valid_words):
     count = 0
     while True:
         new_word = list(input("Enter your word:").strip().lower())
+        if new_word == ["q"]:
+            break
         if "".join(new_word) not in valid_words:
             print("THE WORD SHOULD BE VALID.")
             continue
@@ -36,6 +39,8 @@ def check(word , target , valid_words):
         if word == target:
             print("YOU WIN!")
             print (f"NUMBER OF TRIES : {count}")
+            
+            
             break
 
 
@@ -47,6 +52,7 @@ def main():
 1.EASY
 2.MEDIUM
 3.HARD
+(ENTER Q TO QUIT MID GAME.)
 """ ))
         except ValueError:
             print("PLEASE ENTER (1/2/3):")
@@ -72,5 +78,6 @@ def main():
     word = list(start)
     target = list(goal)
     check(word , target , valid_words)
+    
 if __name__ == "__main__":
     main()
