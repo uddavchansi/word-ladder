@@ -1,9 +1,20 @@
 import random
-def check(word , target):
+
+
+def validity(words):
+    word = set()
+    with open(words) as file:
+        for line in file :
+            word.add(line.strip().lower())
+    return word
+
+def check(word , target , valid_words):
     while True:
 
         new_word = list(input("Enter your word:").strip().lower())
-        
+        if "".join(new_word) not in valid_words:
+            print("THE WORD SHOULD BE VALID.")
+            continue
         if not(len(new_word) == len(word)):
             print("THE LENGTH OF THE WORD MUST BE SAME AS THE ORIGINAL WORD.")
             continue
@@ -20,13 +31,14 @@ def check(word , target):
         else :
             word = new_word
             print("".join(word))
-            
+        
         if word == target:
             print("YOU WIN!")
             break
         
 
 def main():
+    valid_words = validity("words.txt")
     while True:
         try:
             diff = int(input ( """SELECT DIFFICULTY (1/2/3):
@@ -57,6 +69,6 @@ def main():
     print(f" CHANGE {start.upper()} --> {goal.upper()} ")
     word = list(start)
     target = list(goal)
-    check(word , target)
+    check(word , target , valid_words)
 if __name__ == "__main__":
     main()
