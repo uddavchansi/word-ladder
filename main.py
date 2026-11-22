@@ -4,7 +4,7 @@ def check(word , target):
 
         new_word = list(input("Enter your word:").strip().lower())
         
-        if not(len(new_word) == 3):
+        if not(len(new_word) == len(word)):
             print("THE LENGTH OF THE WORD MUST BE SAME AS THE ORIGINAL WORD.")
             continue
         change = 0 
@@ -27,13 +27,36 @@ def check(word , target):
         
 
 def main():
-
-    puzzle = [("cat", "dog"),("dog", "pig"), ("pen", "pig"),  ("hat", "pen"),  ("red", "bad"), ]
-    start , goal = random.choice(puzzle)
+    while True:
+        try:
+            diff = int(input ( """SELECT DIFFICULTY (1/2/3):
+1.EASY
+2.MEDIUM
+3.HARD
+""" ))
+        except ValueError:
+            print("PLEASE ENTER (1/2/3):")
+            continue
+        if diff == 1:
+            puzzle = [("cat", "dog"),("dog", "pig"), ("pen", "pig"),  ("hat", "pen"),  ("red", "bad"), ]
+            start , goal = random.choice(puzzle)
+            break
+        elif diff == 2:
+            puzzle = [("cold", "warm"),("love", "hate"),("word", "warm"),("ship", "step"),("moon", "boat"),("ball", "bolt"),("park", "bank"),("mine", "wire"),("sale", "bake"),]
+            start , goal = random.choice(puzzle)
+            break
+        elif diff == 3:
+            puzzle = [("stone", "shore"),("plant", "place"),("crane", "grape"),]
+            start , goal = random.choice(puzzle)
+            break
+        else :
+            print("INVALID INPUT!")
+            continue
+    
 
     print(f" CHANGE {start.upper()} --> {goal.upper()} ")
     word = list(start)
     target = list(goal)
     check(word , target)
-        
-main()
+if __name__ == "__main__":
+    main()
