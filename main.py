@@ -1,10 +1,10 @@
-
+import random
 def check(word , target):
     while True:
 
         new_word = list(input("Enter your word:").strip().lower())
         
-        if not(len(new_word) == 4):
+        if not(len(new_word) == 3):
             print("THE LENGTH OF THE WORD MUST BE SAME AS THE ORIGINAL WORD.")
             continue
         change = 0 
@@ -27,9 +27,13 @@ def check(word , target):
         
 
 def main():
-    print(" CHANGE COLD --> WARM ")
-    word = [ "c" , "o" , "l" , "d"]
-    target = [ "w" , "a" , "r" , "m"]
+
+    puzzle = [("cat", "dog"),("dog", "pig"), ("pen", "pig"),  ("hat", "pen"),  ("red", "bad"), ]
+    start , goal = random.choice(puzzle)
+
+    print(f" CHANGE {start.upper()} --> {goal.upper()} ")
+    word = list(start)
+    target = list(goal)
     check(word , target)
         
 main()
