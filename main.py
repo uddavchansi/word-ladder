@@ -9,8 +9,8 @@ def validity(words):
     return word
 
 def check(word , target , valid_words):
+    count = 0
     while True:
-
         new_word = list(input("Enter your word:").strip().lower())
         if "".join(new_word) not in valid_words:
             print("THE WORD SHOULD BE VALID.")
@@ -31,11 +31,13 @@ def check(word , target , valid_words):
         else :
             word = new_word
             print("".join(word))
+            count += 1
         
         if word == target:
             print("YOU WIN!")
+            print (f"NUMBER OF TRIES : {count}")
             break
-        
+
 
 def main():
     valid_words = validity("words.txt")
